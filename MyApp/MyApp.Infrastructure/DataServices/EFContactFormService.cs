@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MyApp.Abstractions.Services;
-using MyApp.Common.Models;
+using MyApp.Common.Contact;
 using MyApp.Infrastructure.Entities;
 
 namespace MyApp.Infrastructure.DataServices;

@@ -1,10 +1,8 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using MyApp.Abstractions.Services;
-using MyApp.Common.Models;
-using MyApp.Infrastructure;
+using MyApp.Common.Contact;
 using MyApp.Infrastructure.DataServices;
-using Xunit;
 
 namespace MyApp.Tests.Services.Contact;
 

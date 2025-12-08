@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MyApp.Common.Models
+﻿namespace MyApp.Common.Contact
 {
     public class ContactFormModel
     {

@@ -1,5 +1,5 @@
 ﻿using MyApp.Abstractions.Services;
-using MyApp.Common.Models;
+using MyApp.Common.Contact;
 
 namespace MyApp.Web.Services.Contact
 {

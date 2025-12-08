@@ -1,7 +1,5 @@
-﻿using MyApp.Common.Models;
-using MyApp.Abstractions.Services;
+﻿using MyApp.Common.Contact;
 using MyApp.Web.Services.Contact; // temporary, until we move it to Infrastructure
-using Xunit;
 
 namespace MyApp.Tests.Services.Contact
 {

@@ -1,4 +1,4 @@
-﻿using MyApp.Common.Models;
+﻿using MyApp.Common.Contact;
 
 namespace MyApp.Abstractions.Services;
 
