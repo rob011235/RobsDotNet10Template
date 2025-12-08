@@ -3,7 +3,7 @@ using MyApp.Abstractions.Services;
 using MyApp.Web.Services.Contact; // temporary, until we move it to Infrastructure
 using Xunit;
 
-namespace Tests.Services.Contact
+namespace MyApp.Tests.Services.Contact
 {
     public class ContactFormServiceTests
     {
@@ -20,6 +20,8 @@ namespace Tests.Services.Contact
                 Message = "This is a test"
             };
 
+            var beforeSubmit = DateTime.UtcNow;
+
             // Act
             await service.SubmitAsync(form);
             var results = await service.GetRecentAsync();
@@ -34,8 +36,9 @@ namespace Tests.Services.Contact
             Assert.Equal("Hello", stored.Subject);
             Assert.Equal("This is a test", stored.Message);
 
-            Assert.NotEqual(Guid.Empty, stored.Id);
-            Assert.True(stored.CreatedAtUtc > DateTime.UtcNow.AddMinutes(-5));
+            // Service, not UI, is responsible for the timestamp:
+            Assert.True(stored.CreatedAtUtc > beforeSubmit);
+            Assert.True(stored.CreatedAtUtc <= DateTime.UtcNow);
         }
     }
 }

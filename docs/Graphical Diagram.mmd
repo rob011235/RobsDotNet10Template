@@ -1,0 +1,49 @@
+flowchart TD
+
+    %% Core / Shared
+    Common[MyApp.Common<br/><i>Shared DTOs / Models</i>]
+    Abstractions[MyApp.Abstractions<br/><i>Service Interfaces</i>]
+    Infra[MyApp.Infrastructure<br/><i>EF Core, AppDbContext,<br/>ContactSubmission, EfContactFormService</i>]
+    HttpLib[MyApp.Http<br/><i>HttpClient-based Services</i>]
+
+    %% UI / Hosts
+    Maui[MyApp<br/><i>MAUI Blazor Hybrid</i>]
+    Web[MyApp.Web<br/><i>Blazor Server + Web API</i>]
+    Wasm[MyApp.Web.Client<br/><i>Blazor WebAssembly</i>]
+    SharedUI[MyApp.Shared<br/><i>Shared Razor Components</i>]
+
+    Db[(Sqlite DB<br/>myapp.db)]
+
+    %% Relationships
+    Abstractions --> Common
+    Infra --> Abstractions
+    Infra --> Common
+
+    HttpLib --> Abstractions
+    HttpLib --> Common
+
+    Maui --> Abstractions
+    Maui --> HttpLib
+    Maui --> Common
+    Maui --> SharedUI
+
+    Web --> Abstractions
+    Web --> Infra
+    Web --> Common
+    Web --> SharedUI
+
+    Wasm --> Abstractions
+    Wasm --> HttpLib
+    Wasm --> Common
+    Wasm --> SharedUI
+
+    Infra --> Db
+
+    SharedUI --> Common
+
+    %% Tests
+    Tests[MyApp.Tests<br/><i>xUnit Tests</i>]
+    Tests --> Common
+    Tests --> Abstractions
+    Tests --> Infra
+    Tests --> Web

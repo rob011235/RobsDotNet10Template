@@ -1,6 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using MyApp.Abstractions.Services;
 using MyApp.Shared.Services;
 using MyApp.Web.Components;
 using MyApp.Web.Services;
+using MyApp.Web.Services.Contact;
 
 namespace MyApp
 {
@@ -15,8 +18,18 @@ namespace MyApp
                 .AddInteractiveServerComponents()
                 .AddInteractiveWebAssemblyComponents();
 
+            // Add the db context
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                    ?? "Data Source=myapp.db";
+
+                options.UseSqlite(connectionString);
+            });
+
             // Add device-specific services used by the MyApp.Shared project
             builder.Services.AddSingleton<IFormFactor, FormFactor>();
+            builder.Services.AddScoped<IContactFormService, InMemoryContactFormService>();
 
             var app = builder.Build();
 
