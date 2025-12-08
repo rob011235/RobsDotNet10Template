@@ -3,7 +3,7 @@ using MyApp.Common.Models;
 
 namespace MyApp.Web.Services.Contact
 {
-    public class InMemoryContactFormService : IContactFormService
+    public class FakeContactFormService : IContactFormService
     {
         private readonly List<ContactFormModel> _forms = new();
 

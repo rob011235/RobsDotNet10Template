@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using MyApp.Abstractions.Services;
+using MyApp.Infrastructure.DataServices;
 using MyApp.Shared.Services;
+using MyApp.Web.Client.Services;
 using MyApp.Web.Components;
-using MyApp.Web.Services;
-using MyApp.Web.Services.Contact;
 
 namespace MyApp
 {
@@ -29,7 +29,7 @@ namespace MyApp
 
             // Add device-specific services used by the MyApp.Shared project
             builder.Services.AddSingleton<IFormFactor, FormFactor>();
-            builder.Services.AddScoped<IContactFormService, InMemoryContactFormService>();
+            builder.Services.AddScoped<IContactFormService, EfContactFormService>();
 
             var app = builder.Build();
 

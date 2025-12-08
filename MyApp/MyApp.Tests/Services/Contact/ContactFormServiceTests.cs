@@ -11,7 +11,7 @@ namespace MyApp.Tests.Services.Contact
         public async Task SubmitAsync_Stores_Form_With_Id_And_Timestamp()
         {
             // Arrange
-            var service = new InMemoryContactFormService();
+            var service = new FakeContactFormService();
             var form = new ContactFormModel
             {
                 Name = "Test User",
