@@ -1,7 +1,7 @@
 ﻿using MyApp.Abstractions.Services;
 using MyApp.Common.Contact;
 
-namespace MyApp.Web.Services.Contact
+namespace MyApp.Tests.Fakes
 {
     public class FakeContactFormService : IContactFormService
     {

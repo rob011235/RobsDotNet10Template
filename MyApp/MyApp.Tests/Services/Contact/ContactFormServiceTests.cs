@@ -1,5 +1,5 @@
 ﻿using MyApp.Common.Contact;
-using MyApp.Web.Services.Contact; // temporary, until we move it to Infrastructure
+using MyApp.Tests.Fakes;
 
 namespace MyApp.Tests.Services.Contact
 {
