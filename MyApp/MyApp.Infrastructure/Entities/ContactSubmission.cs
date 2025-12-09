@@ -5,7 +5,7 @@ namespace MyApp.Infrastructure.Entities;
 public class ContactSubmission
 {
     [Key]
-    public Guid Id { get; set; }               // non-nullable PK
+    public Guid Id { get; set; }               
 
     [Required]
     [MaxLength(100)]

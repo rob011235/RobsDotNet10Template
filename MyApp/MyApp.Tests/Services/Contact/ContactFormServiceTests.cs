@@ -1,4 +1,5 @@
-﻿using MyApp.Common.Contact;
+﻿using MyApp.Abstractions.Services;
+using MyApp.Common.Contact;
 using MyApp.Tests.Fakes;
 
 namespace MyApp.Tests.Services.Contact
@@ -37,6 +38,75 @@ namespace MyApp.Tests.Services.Contact
             // Service, not UI, is responsible for the timestamp:
             Assert.True(stored.CreatedAtUtc > beforeSubmit);
             Assert.True(stored.CreatedAtUtc <= DateTime.UtcNow);
+        }
+
+        [Fact]
+        public async Task SubmitAsync_SetsCreatedAtUtc_AndCanBeRetrievedInMostRecentOrder()
+        {
+            // Arrange
+            IContactFormService service = new FakeContactFormService();
+            var ct = CancellationToken.None;
+
+            var beforeSubmit = DateTime.UtcNow;
+
+            var form1 = new ContactFormModel
+            {
+                Name = "Rob",
+                Email = "rob@example.com",
+                Subject = "First",
+                Message = "Hello 1"
+                // CreatedAtUtc left at default
+            };
+
+            var form2 = new ContactFormModel
+            {
+                Name = "Rob",
+                Email = "rob@example.com",
+                Subject = "Second",
+                Message = "Hello 2"
+            };
+
+            // Act
+            await service.SubmitAsync(form1, ct);
+            await Task.Delay(10, ct); // make ordering obvious
+            await service.SubmitAsync(form2, ct);
+
+            var results = await service.GetRecentAsync(count: 10, ct);
+
+            // Assert
+            Assert.Equal(2, results.Count);
+
+            // CreatedAtUtc should be set by the service
+            Assert.True(results[0].CreatedAtUtc > beforeSubmit);
+            Assert.True(results[1].CreatedAtUtc > beforeSubmit);
+
+            // Most recent first: second submission should come first
+            Assert.Equal("Second", results[0].Subject);
+            Assert.Equal("First", results[1].Subject);
+        }
+
+        [Fact]
+        public async Task GetRecentAsync_RespectsCountParameter()
+        {
+            // Arrange
+            IContactFormService service = new FakeContactFormService();
+
+            for (int i = 0; i < 5; i++)
+            {
+                await service.SubmitAsync(new ContactFormModel
+                {
+                    Name = "Rob",
+                    Email = "rob@example.com",
+                    Subject = $"Msg {i}",
+                    Message = "Hello"
+                });
+            }
+
+            // Act
+            var topTwo = await service.GetRecentAsync(count: 2);
+
+            // Assert
+            Assert.Equal(2, topTwo.Count);
         }
     }
 }

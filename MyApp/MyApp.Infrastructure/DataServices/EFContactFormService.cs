@@ -16,7 +16,7 @@ public class EfContactFormService : IContactFormService
 
     public async Task SubmitAsync(ContactFormModel form, CancellationToken ct = default)
     {
-        var entity = new ContactSubmission
+        ContactSubmission entity = new ()
         {
             Name = form.Name,
             Email = form.Email,
@@ -37,7 +37,7 @@ public class EfContactFormService : IContactFormService
             .OrderByDescending(c => c.CreatedAtUtc)
             .Take(count);
 
-        var models = await query
+        List<ContactFormModel> models = await query
             .Select(e => new ContactFormModel
             {
                 Name = e.Name,
