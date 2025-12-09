@@ -8,11 +8,12 @@ namespace MyApp.Tests.Services.Contact
         [Fact]
         public void CanCreateContactMessage()
         {
-            var msg = new ContactMessage(
-                name: "Rob",
-                email: "rob@example.com",
-                message: "Hello world!"
-            );
+            ContactMessage msg = new()
+            {
+                Name = "Rob",
+                Email = "rob@example.com",
+                Message = "Hello world!"
+            };
 
             Assert.Equal("Rob", msg.Name);
             Assert.Equal("rob@example.com", msg.Email);
