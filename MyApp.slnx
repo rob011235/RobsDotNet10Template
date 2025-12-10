@@ -4,6 +4,7 @@
     </Folder>
     <Project Path="MyApp/MyApp.Abstractions/MyApp.Abstractions.csproj" />
     <Project Path="MyApp/MyApp.Common/MyApp.Common.csproj" />
+    <Project Path="MyApp/MyApp.IdentityUi/MyApp.IdentityUi.csproj" />
     <Project Path="MyApp/MyApp.Infrastructure/MyApp.Infrastructure.csproj" />
     <Project Path="MyApp/MyApp.Maui/MyApp.Maui.csproj">
         <Deploy Solution="Debug|*" />

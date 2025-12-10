@@ -17,12 +17,7 @@ namespace MyApp.Web
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
-            builder.Services.AddRazorComponents()
-                .AddInteractiveServerComponents()
-                .AddInteractiveWebAssemblyComponents();
-
+            
             // Add the db context
             builder.Services.AddDbContext<AppDbContext>(options =>
             {
@@ -38,8 +33,24 @@ namespace MyApp.Web
                 {
                     options.SignIn.RequireConfirmedAccount = false; // you can tighten this later
                 })
+                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<AppDbContext>()
+                .AddSignInManager()
                 .AddDefaultTokenProviders();
+
+            builder.Services.AddAuthentication(options =>
+                {
+                    options.DefaultScheme = IdentityConstants.ApplicationScheme;
+                    options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme;
+                })
+                .AddIdentityCookies();
+
+            builder.Services.AddAuthorization();
+
+            // Add services to the container.
+            builder.Services.AddRazorComponents()
+                .AddInteractiveServerComponents()
+                .AddInteractiveWebAssemblyComponents();
 
             // Add device-specific services used by the MyApp.Shared project
             builder.Services.AddSingleton<IFormFactor, FormFactor>();
