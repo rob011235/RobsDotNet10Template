@@ -1,6 +1,6 @@
 ﻿using MyApp.Common.Contact;
 
-namespace MyApp.Abstractions.Services;
+namespace MyApp.Abstractions.DataServices;
 
 public interface IContactFormService
 {

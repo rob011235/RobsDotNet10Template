@@ -1,0 +1,71 @@
+﻿@using MyApp.Common.Contact
+@using MyApp.Abstractions.DataServices
+@inject IContactFormService ContactFormService
+
+<EditForm Model="_form" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label for="name">Name</label>
+        <InputText id="name" class="form-control" @bind-Value="_form.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label for="email">Email</label>
+        <InputText id="email" class="form-control" @bind-Value="_form.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label for="subject">Subject</label>
+        <InputText id="subject" class="form-control" @bind-Value="_form.Subject" />
+    </div>
+
+    <div class="mb-3">
+        <label for="message">Message</label>
+        <InputTextArea id="message" class="form-control" @bind-Value="_form.Message" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@_isSubmitting">
+        @(_isSubmitting ? "Sending..." : "Send")
+    </button>
+
+    @if (_successMessage is not null)
+    {
+        <div class="alert alert-success mt-3">@_successMessage</div>
+    }
+
+    @if (_errorMessage is not null)
+    {
+        <div class="alert alert-danger mt-3">@_errorMessage</div>
+    }
+</EditForm>
+
+@code {
+    private ContactFormModel _form = new();
+    private bool _isSubmitting;
+    private string? _successMessage;
+    private string? _errorMessage;
+
+    private async Task HandleValidSubmit()
+    {
+        _isSubmitting = true;
+        _successMessage = null;
+        _errorMessage = null;
+
+        try
+        {
+            await ContactFormService.SubmitAsync(_form);
+            _successMessage = "Thank you! Your message has been sent.";
+            _form = new(); // clear form
+        }
+        catch
+        {
+            _errorMessage = "There was a problem sending your message. Please try again.";
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+}

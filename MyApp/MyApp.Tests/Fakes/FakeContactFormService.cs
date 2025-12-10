@@ -1,4 +1,4 @@
-﻿using MyApp.Abstractions.Services;
+﻿using MyApp.Abstractions.DataServices;
 using MyApp.Common.Contact;
 
 namespace MyApp.Tests.Fakes

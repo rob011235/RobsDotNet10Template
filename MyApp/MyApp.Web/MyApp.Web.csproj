@@ -11,7 +11,7 @@
         <ProjectReference Include="..\MyApp.Abstractions\MyApp.Abstractions.csproj" />
         <ProjectReference Include="..\MyApp.Infrastructure\MyApp.Infrastructure.csproj" />
         <ProjectReference Include="..\MyApp.Web.Client\MyApp.Web.Client.csproj" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.1" />
     </ItemGroup>
 
 </Project>

@@ -4,13 +4,12 @@
     </Folder>
     <Project Path="MyApp/MyApp.Abstractions/MyApp.Abstractions.csproj" />
     <Project Path="MyApp/MyApp.Common/MyApp.Common.csproj" />
-    <Project Path="MyApp/MyApp.Http/MyApp.Http.csproj" />
     <Project Path="MyApp/MyApp.Infrastructure/MyApp.Infrastructure.csproj" />
-    <Project Path="MyApp/MyApp.Shared/MyApp.Shared.csproj" />
-    <Project Path="MyApp/MyApp.Web.Client/MyApp.Web.Client.csproj" />
-    <Project Path="MyApp/MyApp.Web/MyApp.Web.csproj" />
     <Project Path="MyApp/MyApp.Maui/MyApp.Maui.csproj">
         <Deploy Solution="Debug|*" />
     </Project>
+    <Project Path="MyApp/MyApp.Shared/MyApp.Shared.csproj" />
     <Project Path="MyApp/MyApp.Tests/MyApp.Tests.csproj" />
+    <Project Path="MyApp/MyApp.Web.Client/MyApp.Web.Client.csproj" />
+    <Project Path="MyApp/MyApp.Web/MyApp.Web.csproj" />
 </Solution>

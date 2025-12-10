@@ -1,11 +1,16 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using MyApp.Abstractions.Services;
+using MyApp.Abstractions.DataServices;
+using MyApp.Common.Contact;
 using MyApp.Infrastructure.DataServices;
+using MyApp.Infrastructure.DbContexts;
+using MyApp.Infrastructure.Identity;
 using MyApp.Shared.Services;
 using MyApp.Web.Client.Services;
 using MyApp.Web.Components;
 
-namespace MyApp
+namespace MyApp.Web
 {
     public class Program
     {
@@ -27,6 +32,15 @@ namespace MyApp
                 options.UseSqlite(connectionString);
             });
 
+            // Identity
+            builder.Services
+                .AddIdentity<AppUser, IdentityRole<Guid>>(options =>
+                {
+                    options.SignIn.RequireConfirmedAccount = false; // you can tighten this later
+                })
+                .AddEntityFrameworkStores<AppDbContext>()
+                .AddDefaultTokenProviders();
+
             // Add device-specific services used by the MyApp.Shared project
             builder.Services.AddSingleton<IFormFactor, FormFactor>();
             builder.Services.AddScoped<IContactFormService, EfContactFormService>();
@@ -45,6 +59,9 @@ namespace MyApp
                 app.UseHsts();
             }
 
+            app.UseAuthentication();
+            app.UseAuthorization();
+
             app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
             app.UseHttpsRedirection();
 
@@ -57,6 +74,32 @@ namespace MyApp
                 .AddAdditionalAssemblies(
                     typeof(MyApp.Shared._Imports).Assembly,
                     typeof(MyApp.Web.Client._Imports).Assembly);
+
+            // POST /api/contact
+            app.MapPost("/api/contact", async (
+                ContactFormModel form,
+                IContactFormService service,
+                CancellationToken ct) =>
+            {
+                await service.SubmitAsync(form, ct);
+                return Results.Created("/api/contact", null);
+            });
+
+            // GET /api/contact?count=1
+            app.MapGet("/api/contact", async (
+                int? count,
+                IContactFormService service,
+                CancellationToken ct) =>
+            {
+                int take = count.GetValueOrDefault(20);
+                var results = await service.GetRecentAsync(take, ct);
+                return Results.Ok(results);
+            });
+
+            app.MapGet("/admin/ping", [Authorize(Roles = "Admin")] () =>
+            {
+                return Results.Ok("pong");
+            });
 
             app.Run();
         }
