@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using MyApp.Abstractions.Auth;
 using MyApp.Abstractions.DataServices;
 using MyApp.Common.Contact;
 using MyApp.Infrastructure.DataServices;
 using MyApp.Infrastructure.DbContexts;
 using MyApp.Infrastructure.Identity;
 using MyApp.Shared.Services;
+using MyApp.Web.Auth;
 using MyApp.Web.Client.Services;
 using MyApp.Web.Components;
 
@@ -29,7 +31,7 @@ namespace MyApp.Web
 
             // Identity
             builder.Services
-                .AddIdentity<AppUser, IdentityRole<Guid>>(options =>
+                .AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
                 {
                     options.SignIn.RequireConfirmedAccount = false; // you can tighten this later
                 })
@@ -46,6 +48,8 @@ namespace MyApp.Web
                 .AddIdentityCookies();
 
             builder.Services.AddAuthorization();
+
+            builder.Services.AddScoped<IAuthService, WebIdentityAuthService>();
 
             // Add services to the container.
             builder.Services.AddRazorComponents()

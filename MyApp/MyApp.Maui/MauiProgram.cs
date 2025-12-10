@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using MyApp.Abstractions.Auth;
+using MyApp.Auth;
 using MyApp.Services;
 using MyApp.Shared.Services;
 
@@ -25,6 +27,17 @@ namespace MyApp
             builder.Services.AddBlazorWebViewDeveloperTools();
             builder.Logging.AddDebug();
 #endif
+            // Identity
+            builder.Services.AddSingleton(sp =>
+            {
+                var client = new HttpClient
+                {
+                    BaseAddress = new Uri("https://your-backend-url") // TODO
+                };
+                return client;
+            });
+
+            builder.Services.AddScoped<IAuthService, MauiApiAuthService>();
 
             return builder.Build();
         }

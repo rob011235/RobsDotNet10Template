@@ -1,0 +1,22 @@
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <Authorized>
+        Hello, @context.User.Identity?.Name!
+        <a href="" @onclick="Logout">Logout</a>
+    </Authorized>
+    <NotAuthorized>
+        <a href="/account/login">Login</a> |
+        <a href="/account/register">Register</a>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        Navigation.NavigateTo("/");
+    }
+}

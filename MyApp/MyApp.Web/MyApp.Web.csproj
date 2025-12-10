@@ -9,6 +9,7 @@
     <ItemGroup>
         <ProjectReference Include="..\MyApp.Common\MyApp.Common.csproj" />
         <ProjectReference Include="..\MyApp.Abstractions\MyApp.Abstractions.csproj" />
+        <ProjectReference Include="..\MyApp.IdentityUi\MyApp.IdentityUi.csproj" />
         <ProjectReference Include="..\MyApp.Infrastructure\MyApp.Infrastructure.csproj" />
         <ProjectReference Include="..\MyApp.Web.Client\MyApp.Web.Client.csproj" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.1" />

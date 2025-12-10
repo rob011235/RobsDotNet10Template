@@ -2,7 +2,7 @@
 using System;
 namespace MyApp.Infrastructure.Identity
 {
-    public class AppUser : IdentityUser<Guid>
+    public class ApplicationUser : IdentityUser<Guid>
     {
     }
 }

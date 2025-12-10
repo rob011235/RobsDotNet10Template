@@ -6,7 +6,7 @@ using MyApp.Infrastructure.Identity;
 
 namespace MyApp.Infrastructure.DbContexts;
 
-public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
+public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)

@@ -1,0 +1,14 @@
+@page "/account/logout"
+
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<p>Signing you out...</p>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthService.LogoutAsync();
+        Navigation.NavigateTo("/");
+    }
+}
