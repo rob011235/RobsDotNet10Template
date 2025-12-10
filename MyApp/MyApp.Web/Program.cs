@@ -31,13 +31,15 @@ namespace MyApp.Web
 
             // Identity
             builder.Services
-                .AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
+                .AddIdentity<ApplicationUser, IdentityRole>(options =>
                 {
-                    options.SignIn.RequireConfirmedAccount = false; // you can tighten this later
+                    options.SignIn.RequireConfirmedAccount = false;
+                    options.Password.RequireDigit = true;
+                    options.Password.RequiredLength = 6;
+                    options.Password.RequireUppercase = false;
+                    options.Password.RequireNonAlphanumeric = false;
                 })
-                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<AppDbContext>()
-                .AddSignInManager()
                 .AddDefaultTokenProviders();
 
             builder.Services.AddAuthentication(options =>
@@ -74,15 +76,16 @@ namespace MyApp.Web
                 app.UseHsts();
             }
 
-            app.UseAuthentication();
-            app.UseAuthorization();
-
-            app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+            // app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
             app.UseHttpsRedirection();
 
             app.UseAntiforgery();
 
             app.MapStaticAssets();
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
             app.MapRazorComponents<App>()
                 .AddInteractiveServerRenderMode()
                 .AddInteractiveWebAssemblyRenderMode()
@@ -90,31 +93,31 @@ namespace MyApp.Web
                     typeof(MyApp.Shared._Imports).Assembly,
                     typeof(MyApp.Web.Client._Imports).Assembly);
 
-            // POST /api/contact
-            app.MapPost("/api/contact", async (
-                ContactFormModel form,
-                IContactFormService service,
-                CancellationToken ct) =>
-            {
-                await service.SubmitAsync(form, ct);
-                return Results.Created("/api/contact", null);
-            });
+            //// POST /api/contact
+            //app.MapPost("/api/contact", async (
+            //    ContactFormModel form,
+            //    IContactFormService service,
+            //    CancellationToken ct) =>
+            //{
+            //    await service.SubmitAsync(form, ct);
+            //    return Results.Created("/api/contact", null);
+            //});
 
-            // GET /api/contact?count=1
-            app.MapGet("/api/contact", async (
-                int? count,
-                IContactFormService service,
-                CancellationToken ct) =>
-            {
-                int take = count.GetValueOrDefault(20);
-                var results = await service.GetRecentAsync(take, ct);
-                return Results.Ok(results);
-            });
+            //// GET /api/contact?count=1
+            //app.MapGet("/api/contact", async (
+            //    int? count,
+            //    IContactFormService service,
+            //    CancellationToken ct) =>
+            //{
+            //    int take = count.GetValueOrDefault(20);
+            //    var results = await service.GetRecentAsync(take, ct);
+            //    return Results.Ok(results);
+            //});
 
-            app.MapGet("/admin/ping", [Authorize(Roles = "Admin")] () =>
-            {
-                return Results.Ok("pong");
-            });
+            //app.MapGet("/admin/ping", [Authorize(Roles = "Admin")] () =>
+            //{
+            //    return Results.Ok("pong");
+            //});
 
             app.Run();
         }
